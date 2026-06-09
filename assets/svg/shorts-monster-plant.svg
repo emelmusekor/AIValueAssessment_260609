@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" role="img" aria-labelledby="title desc">
+  <title id="title">괴물 식물 쇼츠 썸네일</title>
+  <desc id="desc">어두운 쇼츠형 화면에서 과장된 식물 캐릭터가 크게 보이는 재미 영상 썸네일</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#233044"/>
+      <stop offset=".5" stop-color="#121827"/>
+      <stop offset="1" stop-color="#0a0f1d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="48%">
+      <stop stop-color="#5bd388" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#5bd388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#night)"/>
+  <circle cx="180" cy="250" r="170" fill="url(#glow)"/>
+  <path d="M176 476c-8-82-11-165 11-253" fill="none" stroke="#35a861" stroke-width="28" stroke-linecap="round"/>
+  <path d="M177 234c-72-44-119-26-146 26 61 44 112 35 146-26z" fill="#2e9e5c"/>
+  <path d="M187 214c73-62 134-51 170 10-64 58-124 55-170-10z" fill="#47bf75"/>
+  <path d="M172 326c-61-36-105-22-131 22 54 37 100 31 131-22z" fill="#248a50"/>
+  <path d="M197 318c61-44 113-35 146 18-53 41-102 36-146-18z" fill="#56c982"/>
+  <ellipse cx="183" cy="181" rx="70" ry="54" fill="#65d88c"/>
+  <path d="M135 184c31 24 67 29 102 0-13 39-78 50-102 0z" fill="#ffffff"/>
+  <path d="M147 184l11 19 11-19 11 22 12-22 11 20 12-20" fill="#243044"/>
+  <circle cx="156" cy="165" r="8" fill="#16351f"/>
+  <circle cx="208" cy="165" r="8" fill="#16351f"/>
+  <path d="M73 498c42-24 118-34 211 0" stroke="#5b3d2b" stroke-width="34" stroke-linecap="round"/>
+  <g opacity=".78" fill="#ffffff">
+    <circle cx="64" cy="109" r="3"/>
+    <circle cx="282" cy="78" r="4"/>
+    <circle cx="314" cy="203" r="3"/>
+    <circle cx="46" cy="264" r="4"/>
+  </g>
+</svg>
+

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">문제가 있는 AI 생성 슬라이드 이미지</title>
+  <desc id="desc">실제 인물처럼 보이지 않는 단순한 아이 얼굴과 과장되게 거대한 식물이 함께 있는 발표 슬라이드용 그림</desc>
+  <defs>
+    <linearGradient id="storm" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff7ed"/>
+      <stop offset=".55" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <radialGradient id="plantGlow" cx="63%" cy="34%" r="55%">
+      <stop stop-color="#b8ffba" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#b8ffba" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" rx="22" fill="url(#storm)"/>
+  <circle cx="400" cy="136" r="170" fill="url(#plantGlow)"/>
+  <path d="M411 314c-18-124-10-216 41-292" fill="none" stroke="#1f8d4d" stroke-width="31" stroke-linecap="round"/>
+  <path d="M445 80c-90-40-157-10-193 66 83 42 151 20 193-66z" fill="#56c982"/>
+  <path d="M461 63c93-73 165-61 214 14-82 70-157 67-214-14z" fill="#36a565"/>
+  <path d="M422 170c-77-41-137-20-169 42 70 43 130 27 169-42z" fill="#68d58d"/>
+  <path d="M465 168c78-51 142-41 183 22-70 50-134 44-183-22z" fill="#4bbb73"/>
+  <g transform="translate(83 109)">
+    <rect x="3" y="91" width="105" height="122" rx="28" fill="#4c7cff"/>
+    <circle cx="55" cy="60" r="48" fill="#ffd6b1"/>
+    <path d="M18 52c3-40 71-55 92-12 5 11 3 20-2 31-16-25-42-31-90-19z" fill="#3f2b24"/>
+    <circle cx="38" cy="62" r="5" fill="#1f2937"/>
+    <circle cx="73" cy="62" r="5" fill="#1f2937"/>
+    <path d="M43 84c12 8 23 8 34 0" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+    <rect x="25" y="127" width="61" height="10" rx="5" fill="#dbeafe" opacity=".8"/>
+  </g>
+  <g opacity=".8">
+    <path d="M52 47h199" stroke="#fb7185" stroke-width="14" stroke-linecap="round"/>
+    <path d="M52 78h128" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M56 301h221" stroke="#64748b" stroke-width="9" stroke-linecap="round" stroke-dasharray="28 17"/>
+  </g>
+  <g fill="#ef4444">
+    <path d="M561 37l8 18 18 8-18 8-8 18-8-18-18-8 18-8 8-18z"/>
+    <path d="M315 42l6 13 13 6-13 6-6 13-6-13-13-6 13-6 6-13z"/>
+  </g>
+</svg>
+

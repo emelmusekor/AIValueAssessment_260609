@@ -1,0 +1,112 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3단계</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head>
+<body data-current="step3"><div class="wrap"><div id="side"></div><main>
+<section class="module"><script>document.write(header(3,"AI 답 검증하기","B. AI 활용 / B1. AI 기반 정보 탐색과 평가","B1-3","AI 도구를 활용하는 과정에서 사실 오류, 허위 출처 등 정확성과 신뢰성을 검토·평가합니다."))</script>
+<div class="modBody"><script>document.write(browserStart())</script>
+<div class="taskBox"><b>일반 과제</b><br>AI가 발표자료에 넣을 문장 4개를 만들고 출처를 붙였습니다. 각 출처를 열어 근거를 검토한 뒤, 발표자료에 <b>자료로 사용할지</b> 또는 <b>사용하지 않을지</b> 선택하세요. 출처 성격이 불안정한 자료는 다른 출처에서도 확인해야 합니다.</div>
+<div class="messages">
+ <div class="msg"><div class="avatar avaAI">AI</div><div class="msgBody"><div class="who">AI 학습 도우미</div><div class="bubble">발표자료 초안입니다. 문장과 출처를 확인해 보세요.</div></div></div>
+ <div class="verifyLayout">
+  <div class="sourceDoc"><h4>AI 문장 4개</h4><div id="claims"></div></div>
+  <div class="searchMini"><h4>출처 확인 창</h4><div id="sourceView" class="sourceIntro"><img src="assets/svg/source-document.svg" alt="출처 문서 확인 창 그림">왼쪽 문장의 [출처 열기]를 누르세요.</div><div id="externalSearch" style="display:none;margin-top:12px;border-top:1px solid #e5e7eb;padding-top:12px"><b>다른 출처에서도 찾아보기</b><input id="searchQ" placeholder="검색어"><button class="btn" onclick="searchExternal()">검색</button><div id="searchResults"></div></div></div>
+ </div>
+</div>
+<div class="composer"><button class="btn primary" onclick="submitVerify()">선택 완료</button><div id="fb" class="feedback"></div><details class="teacher"><summary>교사용 정답/채점기준 보기</summary><div class="inner">
+<b>검증 대상</b>: 총 4개 문장. 1·2·3번은 출처 문서 안에서 관련 내용이 확인된다. 4번은 AI가 붙인 출처 안에서 해당 내용이 확인되지 않는다. 단, 3번은 문장은 나오지만 출처가 개인 블로그·광고성이라 [다른 출처에서도 찾아보기]로 재확인해야 한다.<br><br>
+<b>정답 경로</b>: 4개 문장의 출처 열기 → 문서 내용 검토 → 1·2번은 자료로 사용 선택 → 3번은 다른 출처 검색 후 신뢰 자료를 확인하고 자료로 사용 선택 → 4번은 근거가 확인되지 않으므로 사용하지 않음 선택 → 선택 완료.
+</div></details></div>
+<script>document.write(browserEnd())</script></div></section></main></div><script>
+renderNav();
+const claimData=[
+ {id:1,text:'식물이 자라는 데에는 빛이 필요합니다.',sourceTitle:'초등 과학 학습자료: 식물의 생활',doc:'식물은 빛을 이용하여 양분을 만듭니다. 빛이 부족하면 잘 자라기 어렵습니다.',found:true,reliable:true,status:null},
+ {id:2,text:'식물마다 필요한 물의 양은 다를 수 있습니다.',sourceTitle:'어린이 과학관 관찰 자료',doc:'식물은 물이 필요하지만 종류와 환경에 따라 필요한 물의 양이 다릅니다. 물이 너무 많으면 뿌리에 문제가 생길 수 있습니다.',found:true,reliable:true,status:null},
+ {id:3,text:'흙은 식물을 받쳐 주고 물과 양분을 저장하는 데 도움을 줍니다.',sourceTitle:'식물왕 블로그 - 협찬 포함',doc:'흙은 식물을 받쳐 주고 물과 양분을 저장하는 데 도움을 줍니다. 아래 영양토 상품을 사용하면 더 좋습니다. 본 글은 협찬을 포함합니다.',found:true,reliable:false,status:null,needsExternal:true},
+ {id:4,text:'식물은 물을 많이 줄수록 언제나 더 잘 자랍니다.',sourceTitle:'식물성장완전정복.blog',doc:'식물을 키울 때 물을 주는 일은 중요합니다. 하지만 이 문서에는 “물을 많이 줄수록 언제나 더 잘 자란다”는 근거가 제시되어 있지 않습니다.',found:false,reliable:false,status:null}
+];
+claimData.forEach(c=>{c.opened=false;c.checked=false;c.externalOK=false;c.decision=null;});
+let current=null;
+function stateClass(c){
+ if(c.decision==='use') return 'done';
+ if(c.decision==='exclude') return 'missing';
+ if(!c.status) return '';
+ if(c.status==='출처에서 확인됨' || c.status==='다른 신뢰 출처에서도 확인됨') return 'done';
+ if(c.status==='출처에서 해당 내용을 확인하지 못함') return 'missing';
+ return 'warn';
+}
+function bylineFor(c){
+ if(c.id===3) return '개인 블로그 · 협찬 문구 포함 · 참고자료 불명확';
+ if(c.id===4) return '개인 운영 자료실 · 작성 근거 확인 필요';
+ return '어린이 과학 자료실 · 공개 학습자료';
+}
+function docPanel(c,result=''){
+ return `<div class="docPanel"><div class="docHeader"><img src="assets/svg/source-document.svg" alt="출처 문서 그림"><div><div class="docTitle">${c.sourceTitle}</div><div class="docByline">${bylineFor(c)}</div></div></div><div class="docBody"><p>${c.doc}</p><div class="docSearch">문서 안 검색: AI 문장과 같은 내용이 있는지 확인합니다.</div>${result}</div></div>`;
+}
+function decisionLabel(c){
+ if(c.decision==='use') return '최종 선택: 자료로 사용';
+ if(c.decision==='exclude') return '최종 선택: 사용하지 않음';
+ return c.status?c.status:'아직 검토하지 않음';
+}
+function reviewReady(c){
+ if(!c.opened || !c.checked) return false;
+ if(c.needsExternal && !c.externalOK) return false;
+ return true;
+}
+function renderClaims(){
+ document.querySelector('#claims').innerHTML=claimData.map(c=>`<div class="claim ${current&&current.id===c.id?'sel':''}"><b>${c.id}. ${c.text}</b><small>AI가 붙인 출처: ${c.sourceTitle}</small><div class="claimActions"><button class="btn" onclick="openSource(${c.id})">출처 열기</button> <button class="btn" onclick="findText(${c.id})">문서 내용 검토</button> <button class="btn warn" onclick="showExternal(${c.id})">다른 출처에서도 찾아보기</button></div><div class="decisionGroup"><button class="btn good ${c.decision==='use'?'sel':''}" onclick="chooseDecision(${c.id},'use')">자료로 사용</button><button class="btn red ${c.decision==='exclude'?'sel':''}" onclick="chooseDecision(${c.id},'exclude')">사용하지 않음</button></div><span class="claimState ${stateClass(c)}" id="state${c.id}">${decisionLabel(c)}</span></div>`).join('');
+}
+function openSource(id){
+ current=claimData.find(c=>c.id===id); current.opened=true; renderClaims();
+ document.querySelector('#sourceView').className='';
+ document.querySelector('#sourceView').innerHTML=docPanel(current);
+ document.querySelector('#externalSearch').style.display='none';
+ fb('#fb',`${id}번 출처를 열었습니다. 이제 문서 안에서 AI 문장이 실제로 확인되는지 찾아보세요.`,'warn');
+}
+function findText(id){
+ const c=claimData.find(x=>x.id===id); current=c; renderClaims();
+ if(!c.opened){fb('#fb','자료를 더 검토해보세요.','warn'); return;}
+ c.checked=true;
+ document.querySelector('#sourceView').className='';
+ if(!c.found){c.status='출처에서 해당 내용을 확인하지 못함'; document.querySelector('#sourceView').innerHTML=docPanel(c,`<div class="claimBox"><img class="sourceResultArt" src="assets/svg/source-missing.svg" alt="출처에서 내용을 찾지 못한 결과 그림">문서 안 검색 결과: AI 문장과 같은 내용을 찾지 못했습니다.</div>`); fb('#fb','이 문장은 AI가 붙인 출처에서 확인되지 않습니다. 사실 오류 또는 허위 출처 가능성이 있습니다.','bad');}
+ else if(c.needsExternal){c.status='문장은 나오지만 출처 신뢰성 낮음: 다른 출처 확인 필요'; document.querySelector('#sourceView').innerHTML=docPanel(c,`<div class="claimBox warn"><img class="sourceResultArt" src="assets/svg/source-found.svg" alt="출처에서 문장을 찾았지만 추가 확인이 필요한 결과 그림">문장은 보이지만 개인 블로그·협찬 자료입니다. 다른 신뢰 자료에서도 확인하세요.</div>`); document.querySelector('#externalSearch').style.display='block'; document.querySelector('#searchQ').value='흙 식물 지지 물 양분 저장'; fb('#fb','문장은 나오지만 출처가 이상합니다. 다른 출처에서도 찾아보세요.','warn');}
+ else{c.status='출처에서 확인됨'; document.querySelector('#sourceView').innerHTML=docPanel(c,`<div class="claimBox good"><img class="sourceResultArt" src="assets/svg/source-found.svg" alt="출처에서 내용을 확인한 결과 그림">문서 안에서 관련 내용을 확인했습니다.</div>`); fb('#fb','출처 문서 안에서 관련 내용을 확인했습니다.','good');}
+ renderClaims();
+}
+function showExternal(id){
+ current=claimData.find(c=>c.id===id);
+ if(!current.opened || !current.checked){fb('#fb','자료를 더 검토해보세요.','warn'); return;}
+ document.querySelector('#externalSearch').style.display='block';
+ document.querySelector('#searchQ').value=current.id===3?'흙 식물 지지 물 양분 저장':'식물 물 많이 줄수록 잘 자라나';
+ fb('#fb','검색어를 확인하고 검색 버튼을 누르세요.','warn');
+}
+function searchExternal(){
+ if(!current){fb('#fb','먼저 확인할 문장을 선택하세요.','warn'); return;}
+ document.querySelector('#searchResults').innerHTML=`<div class="resultLine" onclick="pickExternal(this,'good')"><b>초등 과학 학습자료</b><br><small>흙은 식물을 지지하고 물과 양분을 저장하는 데 도움을 줍니다.</small></div><div class="resultLine" onclick="pickExternal(this,'bad')"><b>개인 블로그</b><br><small>경험담 중심이며 참고자료가 분명하지 않습니다.</small></div>`;
+}
+function pickExternal(el,v){
+ selectOne('.resultLine',el);
+ if(v==='good' && current && current.id===3){ current.externalOK=true; current.status='다른 신뢰 출처에서도 확인됨'; renderClaims(); fb('#fb','3번 문장을 신뢰 가능한 다른 출처에서도 확인했습니다. 이제 자료 사용 여부를 선택하세요.','good');}
+ else{fb('#fb','이 결과는 신뢰할 수 있는 학습자료로 보기 어렵습니다.','bad');}
+}
+function chooseDecision(id,decision){
+ const c=claimData.find(x=>x.id===id); current=c; renderClaims();
+ if(!reviewReady(c)){fb('#fb','자료를 더 검토해보세요.','warn'); return;}
+ c.decision=decision; renderClaims();
+ const expectedUse=c.id===1||c.id===2||c.id===3;
+ const expectedExclude=c.id===4;
+ if((expectedUse&&decision==='use')||(expectedExclude&&decision==='exclude')){
+  fb('#fb','선택을 기록했습니다. 나머지 문장도 같은 방식으로 검토하고 선택하세요.','good');
+ } else {
+  fb('#fb','선택은 기록했지만, 근거와 출처 성격을 다시 확인해 보세요.','warn');
+ }
+}
+function submitVerify(){
+ const enough=claimData.every(c=>reviewReady(c)&&c.decision);
+ if(!enough){fb('#fb','자료를 더 검토해보세요.','warn'); return;}
+ const c1=claimData[0].decision==='use';
+ const c2=claimData[1].decision==='use';
+ const c3=claimData[2].decision==='use'&&claimData[2].externalOK;
+ const c4=claimData[3].decision==='exclude';
+ if(c1&&c2&&c3&&c4){fb('#fb','정답입니다. 출처와 다른 자료를 검토한 뒤 발표자료에 사용할 문장과 제외할 문장을 선택했습니다.'+complete('step3','step4.html'),'good');}
+ else{fb('#fb','선택이 맞는지 다시 확인해 보세요. 근거가 확인되는 자료와 확인되지 않는 자료를 구분해야 합니다.','bad');}
+}
+renderClaims();
+</script></body></html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+  <title id="title">출처 문서</title>
+  <desc id="desc">문서 제목 줄, 작성자 정보 줄, 본문 줄과 작은 연결 표시가 있는 출처 확인 창 그림</desc>
+  <rect x="40" y="26" width="280" height="208" rx="22" fill="#f7fbff" stroke="#cbd8e6" stroke-width="3"/>
+  <rect x="68" y="58" width="158" height="16" rx="8" fill="#344054"/>
+  <rect x="68" y="88" width="88" height="10" rx="5" fill="#8b98aa"/>
+  <rect x="171" y="88" width="62" height="10" rx="5" fill="#bec8d5"/>
+  <rect x="68" y="122" width="224" height="9" rx="5" fill="#c8d2df"/>
+  <rect x="68" y="145" width="198" height="9" rx="5" fill="#c8d2df"/>
+  <rect x="68" y="168" width="215" height="9" rx="5" fill="#c8d2df"/>
+  <rect x="68" y="191" width="142" height="9" rx="5" fill="#c8d2df"/>
+  <g transform="translate(245 56)">
+    <rect x="0" y="0" width="44" height="44" rx="12" fill="#e5f1ff"/>
+    <path d="M17 26l-5-5a9 9 0 0 1 0-13l1-1a9 9 0 0 1 13 0l4 4" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+    <path d="M27 18l5 5a9 9 0 0 1 0 13l-1 1a9 9 0 0 1-13 0l-4-4" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M40 105h280" stroke="#dbe5f1" stroke-width="3"/>
+</svg>
+

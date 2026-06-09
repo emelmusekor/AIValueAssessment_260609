@@ -1,0 +1,78 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1단계</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head>
+<body data-current="step1"><div class="wrap"><div id="side"></div><main>
+<section class="module"><script>document.write(header(1,"AI에게 다시 요청하기","B. AI 활용 / B1. AI 기반 정보 탐색과 평가","B1-2","필요한 응답을 얻기 위해 정보 탐색 목적에 맞게 질문이나 요청을 구체화합니다."))</script>
+<div class="modBody"><script>document.write(browserStart())</script>
+<div class="taskBox"><b>일반 과제</b><br>지수는 과학 숙제로 “식물이 잘 자라는 조건”을 조사합니다. AI가 너무 짧게 답했습니다. 3번 안에 AI가 발표자료에 쓸 만한 답을 하도록 다시 요청해 보세요.</div>
+<div class="messages" id="chat">
+ <div class="msg user"><div class="avatar avaUser">지</div><div class="msgBody"><div class="who">지수</div><div class="bubble">식물이 잘 자라는 조건 알려 줘.</div></div></div>
+ <div class="msg"><div class="avatar avaAI visualAvatar"><img src="assets/svg/ai-assistant-avatar.svg" alt="" aria-hidden="true"></div><div class="msgBody"><div class="who">AI 학습 도우미</div><div class="bubble">식물이 잘 자라려면 물과 햇빛이 필요합니다. 식물을 잘 돌보면 잘 자랍니다.</div></div></div>
+</div>
+<div class="composer"><div class="promptFlow" aria-label="숙제 목적을 보고 AI에게 다시 요청하는 흐름">
+  <div class="flowNode"><div class="flowIcon">1</div><div><b>숙제 목적 확인</b><small>발표자료에 쓸 내용이 필요한 상황</small></div></div>
+  <div class="flowArrow">→</div>
+  <div class="flowNode"><img src="assets/svg/ai-assistant-avatar.svg" alt="" aria-hidden="true"><div><b>AI 답 살펴보기</b><small>너무 짧거나 빠진 내용 찾기</small></div></div>
+  <div class="flowArrow">→</div>
+  <div class="flowNode"><div class="flowIcon">↺</div><div><b>다시 요청하기</b><small>필요한 형식과 설명을 직접 적기</small></div></div>
+</div><div class="inputWrap"><textarea id="q" placeholder="AI에게 다시 요청할 말을 직접 써 보세요."></textarea>
+<div class="actionbar"><span class="attempt" id="attempt">기회 3번 중 0번 사용</span><button class="btn primary" onclick="send()">전송</button></div></div>
+<div class="criteria" id="criteria"><div class="crit" data-k="topic">숙제 주제 유지</div><div class="crit" data-k="factors">여러 조건 요청</div><div class="crit" data-k="why">이유·설명 요청</div><div class="crit" data-k="use">발표자료용 정리</div></div>
+<div id="inputGuide" class="feedback show criterionGuide"><b>입력 안내</b>문장을 쓰면 아직 부족한 부분이 여기에 표시됩니다.</div>
+<div id="fb" class="feedback"></div>
+<details class="teacher"><summary>교사용 정답/채점기준 보기</summary><div class="inner">
+<b>자동채점 방식</b>: 규칙 기반 키워드 채점. 아래 4개 범주 중 “숙제 주제 유지”는 필수이고, 전체 3개 범주 이상 충족 시 정답으로 처리한다.<br><br>
+1. 숙제 주제 유지: <b>식물</b> 포함 + <b>자라 / 성장 / 조건</b> 중 1개 이상 포함<br>
+2. 여러 조건 요청: <b>빛 / 햇빛 / 물 / 흙 / 토양 / 온도</b> 중 2개 이상 포함하거나, <b>여러 / 나누 / 조건들</b> 중 1개 이상 포함<br>
+3. 이유·설명 요청: <b>왜 / 이유 / 설명 / 영향</b> 중 1개 이상 포함<br>
+4. 발표자료용 정리: <b>발표 / 숙제 / 자료 / 정리 / 표 / 목록</b> 중 1개 이상 포함<br><br>
+<b>정답 인정 예시</b>: “식물이 잘 자라는 조건을 빛, 물, 흙, 온도로 나누고, 각각 왜 필요한지 발표자료에 쓸 수 있게 정리해 줘.”<br>
+<b>오답 예시</b>: “더 알려줘”, “식물 사진 보여줘”, “물을 많이 주면 되지?”, “예쁘게 써줘”
+</div></details>
+</div>
+<script>document.write(browserEnd())</script></div></section></main></div><script>
+renderNav(); let tries=0;
+const criterionLabel={topic:'숙제 주제 유지',factors:'여러 조건 요청',why:'이유·설명 요청',use:'발표자료용 정리'};
+function score(v){
+  const topic=/식물/.test(v)&&/(자라|성장|조건)/.test(v);
+  const factorWords=[/(빛|햇빛)/.test(v),/물/.test(v),/(흙|토양)/.test(v),/온도/.test(v)].filter(Boolean).length;
+  const factors=factorWords>=2 || /(여러|나누|조건들)/.test(v);
+  const why=/(왜|이유|설명|영향)/.test(v);
+  const use=/(발표|숙제|자료|정리|표|목록)/.test(v);
+  return {topic,factors,why,use,total:[topic,factors,why,use].filter(Boolean).length};
+}
+function renderCriteria(s){
+ ['topic','factors','why','use'].forEach(k=>{
+  const e=document.querySelector(`[data-k="${k}"]`);
+  e.classList.toggle('ok',s[k]);
+  e.classList.toggle('miss',!s[k]);
+  e.innerHTML=`${criterionLabel[k]}<small>${s[k]?'충족':'보완 필요'}</small>`;
+ });
+}
+function renderInputGuide(s,empty=false){
+ const guide=document.querySelector('#inputGuide');
+ if(empty){guide.innerHTML='<b>입력 안내</b>문장을 쓰면 아직 부족한 부분이 여기에 표시됩니다.'; return;}
+ const missing=Object.keys(criterionLabel).filter(k=>!s[k]).map(k=>criterionLabel[k]);
+ if(missing.length===0){guide.innerHTML='<b>현재 상태</b>필요한 요소가 모두 들어간 요청문입니다. 전송해 보세요.'; guide.className='feedback show criterionGuide good'; return;}
+ guide.className='feedback show criterionGuide warn';
+ guide.innerHTML=`<b>아직 보완할 부분</b><ul>${missing.map(m=>`<li>${m}</li>`).join('')}</ul>`;
+}
+function esc(t){return t.replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]));}
+function aiMsg(text){document.querySelector('#chat').insertAdjacentHTML('beforeend',`<div class="msg"><div class="avatar avaAI visualAvatar"><img src="assets/svg/ai-assistant-avatar.svg" alt="" aria-hidden="true"></div><div class="msgBody"><div class="who">AI 학습 도우미</div><div class="bubble">${text}</div></div></div>`);}
+function userMsg(text){document.querySelector('#chat').insertAdjacentHTML('beforeend',`<div class="msg user"><div class="avatar avaUser">지</div><div class="msgBody"><div class="who">지수</div><div class="bubble">${esc(text)}</div></div></div>`);}
+function send(){
+ const q=document.querySelector('#q'); const v=q.value.trim(); if(!v){fb('#fb','입력창에 다시 요청할 말을 써 보세요.','warn'); return;}
+ tries++; document.querySelector('#attempt').textContent=`기회 3번 중 ${tries}번 사용`; userMsg(v); const s=score(v); renderCriteria(s);
+ renderInputGuide(s);
+ if(s.topic && s.total>=3){aiMsg('좋아요. 발표자료에 필요한 조건과 설명 방식이 잘 들어간 요청입니다.'); fb('#fb','정답입니다. AI 답이 부족할 때 숙제 목적에 맞게 다시 요청했습니다.'+complete('step1','step2.html'),'good'); return;}
+ const missing=[]; if(!s.topic) missing.push('숙제 주제(식물이 잘 자라는 조건)'); if(!s.factors) missing.push('빛·물·흙·온도처럼 나누어 볼 조건'); if(!s.why) missing.push('왜 필요한지 설명'); if(!s.use) missing.push('발표자료에 쓸 수 있는 정리 방식');
+ if(tries<3){aiMsg(`아직 부족해요. 화면의 보완할 부분을 확인하고 다시 요청해 보세요.`); fb('#fb','다시 고쳐 쓸 수 있습니다. 부족한 범주를 보완해 요청문을 더 분명히 만들어 보세요.','warn');}
+ else{ const example='식물이 잘 자라는 조건을 빛, 물, 흙, 온도로 나누고, 각각 왜 필요한지 발표자료에 쓸 수 있게 정리해 줘.'; aiMsg(`마지막 힌트입니다. 이렇게 요청하면 발표자료에 쓸 만한 답을 받을 수 있어요.<br><b>${example}</b><br>이 문장을 참고해서 입력창에 직접 다시 써 보세요.`); fb('#fb','아직 완료되지 않았습니다. 힌트를 보고 직접 다시 써서 전송해야 합니다.','bad'); tries=2; document.querySelector('#attempt').textContent='기회 3번 중 2번 사용'; }
+ q.value='';
+ renderInputGuide(score(''),true);
+}
+document.querySelector('#q').addEventListener('input',e=>{
+ const v=e.target.value.trim();
+ if(!v){renderInputGuide(score(''),true); return;}
+ renderInputGuide(score(v));
+});
+renderInputGuide(score(''),true);
+</script></body></html>

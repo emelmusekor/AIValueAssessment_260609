@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+  <title id="title">출처에서 확인된 상태</title>
+  <desc id="desc">문서 위 본문 검색 줄과 체크 표시가 함께 있는 출처 확인 결과 그림</desc>
+  <rect x="42" y="28" width="244" height="204" rx="22" fill="#ffffff" stroke="#cbd8e6" stroke-width="3"/>
+  <rect x="70" y="62" width="132" height="15" rx="8" fill="#344054"/>
+  <rect x="70" y="94" width="176" height="9" rx="5" fill="#c8d2df"/>
+  <rect x="70" y="118" width="151" height="9" rx="5" fill="#c8d2df"/>
+  <rect x="70" y="142" width="179" height="12" rx="6" fill="#bbf7d0"/>
+  <rect x="70" y="168" width="126" height="9" rx="5" fill="#c8d2df"/>
+  <circle cx="266" cy="170" r="54" fill="#dcfce7" stroke="#86efac" stroke-width="5"/>
+  <path d="M238 169l20 20 38-44" fill="none" stroke="#15803d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+

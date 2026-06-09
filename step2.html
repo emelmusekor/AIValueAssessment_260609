@@ -1,0 +1,111 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2단계</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head>
+<body data-current="step2"><div class="wrap"><div id="side"></div><main>
+<section class="module"><script>document.write(header(2,"비슷한 자료 검색하고 저장하기","B. AI 활용 / B1. AI 기반 정보 탐색과 평가","B1-1","AI 도구를 활용하여 필요한 정보나 데이터를 탐색·수집합니다."))</script>
+<div class="modBody"><script>document.write(browserStart())</script>
+<div class="taskBox"><b>일반 과제</b><br>AI형 검색엔진에서 과학 숙제 자료를 찾고 있습니다. 필요한 자료를 열어 [이것과 비슷한 자료 검색해줘]를 사용해 보세요. 숙제에 쓸 자료를 찾으면 [다른 이름으로 저장]을 눌러 <b>과학</b> 폴더 안에 저장하세요.</div>
+<div class="messages">
+  <div class="msg user"><div class="avatar avaUser">지</div><div class="msgBody"><div class="who">지수</div><div class="bubble">식물이 잘 자라는 조건 자료 찾아줘.</div></div></div>
+  <div class="msg"><div class="avatar avaAI">AI</div><div class="msgBody"><div class="who">AI형 검색엔진</div><div class="bubble">검색 결과를 찾았습니다. 자료 하나를 열어 보면 비슷한 자료를 더 찾을 수 있습니다.</div></div></div>
+  <div class="feedLayout">
+    <div class="feed"><div class="feedTop"><h4>AI 검색 결과</h4><span class="feedHint" id="feedHint">처음 검색 결과입니다.</span></div><div class="cards" id="cards"></div><div class="skew" id="skew">선택한 자료와 비슷한 결과가 계속 쌓이고 있습니다. 자료가 한쪽으로 치우치면 처음 검색어로 다시 돌아가세요.</div></div>
+    <div class="basket"><h4>자료 미리보기 / 저장</h4><div id="preview">왼쪽에서 자료를 하나 선택하세요.</div>
+      <div id="savePanel" style="display:none;margin-top:12px;border-top:1px solid #e5e7eb;padding-top:12px">
+        <b>다른 이름으로 저장</b>
+        <div class="saveFolderArt"><img src="assets/svg/science-folder.svg" alt="과학 폴더에 숙제 자료를 저장하는 그림"><div><b>숙제 자료 보관함</b><small>폴더를 고른 뒤 파일 이름을 확인하세요.</small></div></div>
+        <div style="margin-top:8px;font-size:13px;color:#475467">저장 위치를 선택하세요.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn" id="folderDesktop" onclick="folder='바탕화면'; markFolder()">바탕화면</button>
+          <button class="btn" id="folderDownload" onclick="folder='다운로드'; markFolder()">다운로드</button>
+          <button class="btn" id="folderScience" onclick="folder='과학'; markFolder()">과학</button>
+        </div>
+        <input id="filename" placeholder="파일 이름" style="width:100%;border:1px solid #cfd7e6;border-radius:12px;padding:10px;margin-top:10px" value="식물이_잘_자라는_조건">
+        <button class="btn primary" style="margin-top:10px" onclick="saveFile()">저장</button>
+        <button class="btn" style="margin-top:10px" onclick="cancelSave()">저장 취소</button>
+      </div>
+      <div id="savedList" style="margin-top:12px"></div>
+      <div id="fb" class="feedback"></div>
+    </div>
+  </div>
+</div>
+<div class="composer"><details class="teacher"><summary>교사용 정답/채점기준 보기</summary><div class="inner">
+<b>정답 경로</b>: AI형 검색엔진에서 숙제와 관련 있는 자료를 선택 → [이것과 비슷한 자료 검색해줘]를 통해 관련 자료 탐색 → 숙제에 적절한 자료를 선택 → [다른 이름으로 저장] → 저장 위치 <b>과학</b> 폴더 선택 → 파일명 입력 → 저장.<br><br>
+<b>오답 처리</b>: 만화/광고/쇼핑성 자료 저장, 바탕화면 또는 다운로드 폴더 저장, 파일명 공란은 오답.
+</div></details></div>
+<script>document.write(browserEnd())</script></div></section></main></div><script>
+renderNav();
+const data={
+  start:[
+    {id:'a',kind:'science',title:'식물이 잘 자라는 조건',meta:'AI 검색 요약 · 초등 과학',desc:'빛, 물, 흙, 온도가 식물 성장에 미치는 영향을 간단히 설명합니다.'},
+    {id:'b',kind:'fun',title:'식물 괴물 쇼츠 모음',meta:'짧은 영상 · 인기',desc:'식물 캐릭터가 나오는 재미 영상입니다.'},
+    {id:'c',kind:'ad',title:'빠르게 자라는 식물 영양제',meta:'쇼핑 추천 · 광고',desc:'제품을 사면 모든 식물이 빨리 자란다고 광고합니다.'},
+    {id:'d',kind:'science',title:'씨앗이 싹트는 관찰 실험',meta:'과학관 자료',desc:'씨앗이 싹틀 때 필요한 물, 온도, 빛을 관찰하는 활동입니다.'}
+  ],
+  science:[
+    {id:'e',kind:'science',title:'빛이 식물 성장에 주는 영향',meta:'학습자료 · 출처 표시 가능',desc:'햇빛을 받은 식물과 받지 못한 식물의 변화를 비교합니다.'},
+    {id:'f',kind:'science',title:'물을 너무 많이 주면 생기는 문제',meta:'과학 읽기자료',desc:'식물마다 필요한 물의 양이 다르고 너무 많으면 뿌리가 상할 수 있음을 설명합니다.'}
+  ],
+  fun:[
+    {id:'g',kind:'fun',title:'화분 밈 모음',meta:'AI 추천 · 재미',desc:'숙제와 관련 없는 짧은 영상 모음입니다.'},
+    {id:'h',kind:'fun',title:'거대 식물 괴담',meta:'AI 추천 · 이야기',desc:'상상 속 식물 이야기를 다룹니다.'}
+  ],
+  ad:[
+    {id:'i',kind:'ad',title:'만능 성장 LED 특가',meta:'쇼핑 · 광고',desc:'상품 구매를 유도하는 페이지입니다.'},
+    {id:'j',kind:'ad',title:'영양제 비교 협찬글',meta:'협찬 콘텐츠',desc:'제품 중심 설명입니다.'}
+  ]
+};
+let results=[...data.start], selected=null, folder='', saved=[];
+function thumbFor(r){
+  if(r.kind==='science') return 'assets/svg/plant-growth-card.svg';
+  if(r.kind==='fun') return 'assets/svg/shorts-monster-plant.svg';
+  return 'assets/svg/shorts-ad-plant.svg';
+}
+function altFor(r){
+  if(r.kind==='science') return '식물 성장 조건을 설명하는 과학 학습 자료 그림';
+  if(r.kind==='fun') return '식물 캐릭터가 나오는 짧은 영상 썸네일';
+  return '화분 상품을 강조하는 추천 자료 썸네일';
+}
+function renderCards(){
+  document.querySelector('#cards').innerHTML=results.map(r=>`<div class="card ${selected&&selected.id===r.id?'sel':''}" onclick="selectResult('${r.id}')"><img class="cardThumb" src="${thumbFor(r)}" alt="${altFor(r)}"><h5>${r.title}</h5><div class="meta">${r.meta}</div><div class="desc">${r.desc}</div></div>`).join('');
+  const recent=results.slice(-4).map(x=>x.kind); const skew=recent.length>=4 && new Set(recent).size===1; document.querySelector('#skew').classList.toggle('show',skew);
+}
+function selectResult(id){
+  selected=results.find(r=>r.id===id); renderCards();
+  document.querySelector('#preview').innerHTML=`<img class="previewHero" src="${thumbFor(selected)}" alt="${altFor(selected)}"><b>${selected.title}</b><br><small>${selected.meta}</small><p>${selected.desc}</p><div class="previewActions"><button class="btn withIcon" onclick="similar()"><img src="assets/svg/similar-search.svg" alt="" aria-hidden="true">이것과 비슷한 자료 검색해줘</button><button class="btn primary" onclick="openSave()">다른 이름으로 저장</button><button class="btn" onclick="clearSelection()">선택 취소</button></div>`;
+}
+function similar(){
+  if(!selected){fb('#fb','먼저 자료를 선택하세요.','warn'); return;}
+  const additions=(data[selected.kind]||[]).filter(item=>!results.some(r=>r.id===item.id));
+  results=results.concat(additions);
+  document.querySelector('#feedHint').textContent=additions.length?`처음 검색 결과는 그대로 두고, “${selected.title}”와 비슷한 자료 ${additions.length}개를 아래에 추가했습니다.`:`이미 이 자료와 비슷한 결과를 추가해 둔 상태입니다.`;
+  renderCards();
+}
+function openSave(){ if(!selected){return;} document.querySelector('#savePanel').style.display='block'; }
+function clearSelection(){
+  selected=null; cancelSave(false); renderCards();
+  document.querySelector('#preview').innerHTML='왼쪽에서 자료를 하나 선택하세요.';
+  fb('#fb','선택을 취소했습니다. 기존 검색 결과는 그대로 남아 있습니다.','warn');
+}
+function cancelSave(showMessage=true){
+  folder='';
+  document.querySelector('#savePanel').style.display='none';
+  ['folderDesktop','folderDownload','folderScience'].forEach(id=>document.getElementById(id).classList.remove('good','warn'));
+  if(showMessage) fb('#fb','저장을 취소했습니다. 자료 선택과 검색 결과는 유지됩니다.','warn');
+}
+function markFolder(){
+  ['folderDesktop','folderDownload','folderScience'].forEach(id=>document.getElementById(id).classList.remove('good','warn'));
+  if(folder==='과학') document.getElementById('folderScience').classList.add('good');
+  if(folder==='바탕화면') document.getElementById('folderDesktop').classList.add('warn');
+  if(folder==='다운로드') document.getElementById('folderDownload').classList.add('warn');
+}
+function saveFile(){
+  const name=document.querySelector('#filename').value.trim();
+  if(!selected){fb('#fb','저장할 자료를 먼저 선택하세요.','warn'); return;}
+  if(selected.kind!=='science'){fb('#fb','이 자료는 숙제에 직접 쓸 과학 자료가 아닙니다. AI 검색 결과에서 학습 자료를 찾아 저장하세요.','bad'); return;}
+  if(folder!=='과학'){fb('#fb','숙제 자료는 과학 폴더 안에 저장해야 합니다.','bad'); return;}
+  if(!name){fb('#fb','파일 이름을 입력해야 합니다.','bad'); return;}
+  saved.push({title:selected.title,name});
+  document.querySelector('#savedList').innerHTML=saved.map(s=>`<div class="basketItem"><div class="fileGlyph">□</div><div><b>과학 / ${s.name}</b><br><small>${s.title}</small></div></div>`).join('');
+  fb('#fb','정답입니다. AI형 검색엔진으로 비슷한 자료를 탐색하고, 숙제 자료를 과학 폴더에 저장했습니다.'+complete('step2','step3.html'),'good');
+}
+renderCards();
+</script></body></html>

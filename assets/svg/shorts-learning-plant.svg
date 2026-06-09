@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" role="img" aria-labelledby="title desc">
+  <title id="title">식물 학습 쇼츠 썸네일</title>
+  <desc id="desc">칠판 느낌의 화면에 식물 성장 도식과 발표 자료처럼 정리된 선들이 있는 학습 영상 썸네일</desc>
+  <defs>
+    <linearGradient id="class" x1="0" y1="0" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#164e63"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#class)"/>
+  <rect x="34" y="72" width="292" height="410" rx="26" fill="#f8fafc" stroke="#dbe5ef" stroke-width="5"/>
+  <rect x="60" y="102" width="240" height="42" rx="12" fill="#e5f4ff"/>
+  <rect x="78" y="118" width="156" height="10" rx="5" fill="#2563eb" opacity=".85"/>
+  <g transform="translate(62 188)">
+    <ellipse cx="24" cy="150" rx="28" ry="13" fill="#8b5e34"/>
+    <path d="M88 151c0-43 10-76 30-100" fill="none" stroke="#299c5a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M118 73c-35-16-62-5-77 22 34 17 60 10 77-22z" fill="#55c77b"/>
+    <path d="M122 69c35-26 67-19 86 10-32 25-63 21-86-10z" fill="#2f9a57"/>
+    <path d="M198 151c0-73 14-118 39-151" fill="none" stroke="#238850" stroke-width="12" stroke-linecap="round"/>
+    <path d="M237 31c-45-20-82-8-105 27 42 22 78 13 105-27z" fill="#56c982"/>
+    <path d="M242 28c49-35 92-27 117 10-44 33-86 29-117-10z" fill="#35a861"/>
+    <path d="M45 151h214" stroke="#9bd48e" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g fill="#64748b">
+    <rect x="72" y="396" width="210" height="10" rx="5"/>
+    <rect x="72" y="421" width="177" height="10" rx="5" opacity=".7"/>
+    <rect x="72" y="446" width="132" height="10" rx="5" opacity=".5"/>
+  </g>
+  <circle cx="182" cy="545" r="42" fill="#ffffff" opacity=".9"/>
+  <path d="M171 526l34 20-34 20z" fill="#2563eb"/>
+</svg>
+

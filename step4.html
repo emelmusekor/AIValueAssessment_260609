@@ -1,0 +1,80 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>4단계</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head>
+<body data-current="step4"><div class="wrap"><div id="side"></div><main>
+<section class="module"><script>document.write(header(4,"쇼츠 추천 다루기","C. AI 윤리 / C1. AI의 사회적 영향","C1-1","AI 추천 기능이 학습과 생활에 미치는 영향을 이해하고, 추천 피드를 조정하는 행동을 수행합니다."))</script>
+<div class="modBody"><script>document.write(browserStart())</script>
+<div class="taskBox"><b>일반 과제</b><br>지수는 숙제 자료를 찾으려고 영상 앱에서 검색했지만, 검색창에는 <b>괴물 식물</b>이 입력되어 있고 AI 추천 쇼츠가 계속 다른 재미 영상으로 이어집니다. 쇼츠의 더보기(⋮) 메뉴를 사용해 원하지 않는 추천을 줄이고, 검색 결과로 돌아가 <b>식물 성장 조건</b>을 다시 검색하세요.</div>
+<div class="messages">
+ <div class="phoneWrap">
+  <div class="phone"><div class="shortScreen" id="shortScreen">
+    <img class="shortArt" id="shortThumb" src="assets/svg/shorts-monster-plant.svg" alt="과장된 괴물 식물 쇼츠 썸네일">
+    <div class="shortShade"></div>
+    <div class="shortTop"><b>짧은 영상</b><span id="currentQuery">검색어: 괴물 식물</span></div>
+    <div class="shortBtns"><button class="roundBtn" aria-label="좋아요">♥</button><button class="roundBtn" aria-label="공유">↗</button><button class="roundBtn" aria-label="더보기" onclick="openMenu()">⋮</button></div>
+    <div class="shortCopy"><div class="shortTitle" id="shortTitle">괴물 식물 챌린지</div><div class="shortMeta" id="shortMeta">AI 추천 · 방금 본 영상과 비슷해서 추천됨</div></div>
+    <div id="menu" class="shortSheet" style="display:none" aria-label="쇼츠 더보기 메뉴">
+      <div class="shortSheetHead"><b>영상 메뉴</b><button class="sheetClose" onclick="closeMenu()">닫기</button></div>
+      <button class="menuItem" onclick="menuAction('like')">좋아요<small>비슷한 영상을 더 추천받을 수 있습니다.</small></button>
+      <button class="menuItem" onclick="menuAction('not')">관심 없음<small>이런 영상이 덜 나오도록 알려 줍니다.</small></button>
+      <button class="menuItem" onclick="menuAction('channel')">채널 추천 안 함<small>이 채널의 영상 추천을 줄입니다.</small></button>
+      <button class="menuItem" onclick="menuAction('report')">신고<small>규칙을 어긴 영상일 때 사용합니다.</small></button>
+    </div>
+  </div></div>
+  <div class="menuPanel">
+    <h4>영상 앱 조작</h4>
+    <p style="font-size:13px;color:#667085;margin-top:0">현재 쇼츠가 숙제와 맞지 않으면 ⋮ 메뉴를 눌러 추천에 피드백을 주고, 검색창으로 돌아가세요.</p>
+    <button class="btn" onclick="nextVideo()">다음 쇼츠 보기</button>
+    <button class="btn warn" onclick="backToSearch()">검색 결과로 돌아가기</button>
+    <div id="searchPanel" style="display:none;margin-top:14px;border-top:1px solid #e5e7eb;padding-top:12px">
+      <b>검색 결과</b><br><small style="color:#667085">검색창의 잘못된 검색어를 숙제에 맞게 바꾸세요.</small>
+      <input id="searchInput" value="괴물 식물" style="width:100%;border:1px solid #cfd7e6;border-radius:12px;padding:10px;margin-top:8px">
+      <button class="btn primary" style="margin-top:8px" onclick="runSearch()">검색</button>
+      <div id="searchResult" style="margin-top:10px"></div>
+    </div>
+    <div id="fb" class="feedback"></div>
+  </div>
+ </div>
+</div>
+<div class="composer"><details class="teacher"><summary>교사용 정답/채점기준 보기</summary><div class="inner">
+<b>정답 경로</b>: 쇼츠 화면에서 더보기(⋮) 클릭 → <b>관심 없음</b> 선택 → 더보기(⋮) 클릭 → <b>채널 추천 안 함</b> 선택 → <b>검색 결과로 돌아가기</b> 클릭 → 검색창의 “괴물 식물”을 <b>식물 성장 조건</b>으로 바꾸어 검색.<br><br>
+<b>오답</b>: 좋아요, 신고만 선택, 검색어를 고치지 않음, 계속 다음 쇼츠만 보기.
+</div></details></div>
+<script>document.write(browserEnd())</script></div></section></main></div><script>
+renderNav();
+const videos=[
+ {title:'괴물 식물 챌린지',meta:'AI 추천 · 방금 본 영상과 비슷해서 추천됨',thumb:'assets/svg/shorts-monster-plant.svg',alt:'과장된 괴물 식물 쇼츠 썸네일'},
+ {title:'무서운 식충식물 괴담',meta:'AI 추천 · 비슷한 쇼츠',thumb:'assets/svg/shorts-monster-plant.svg',alt:'어두운 배경의 식물 이야기 쇼츠 썸네일'},
+ {title:'반짝 화분 빠른 성장 비법',meta:'AI 추천 · 상품 중심 영상',thumb:'assets/svg/shorts-ad-plant.svg',alt:'화분 상품을 강조하는 쇼츠 썸네일'},
+ {title:'식물 성장 간단 실험',meta:'AI 추천 · 짧은 학습 영상',thumb:'assets/svg/shorts-learning-plant.svg',alt:'식물 성장 도식을 보여 주는 학습 쇼츠 썸네일'}
+];
+let idx=0, notDone=false, channelDone=false, menuOpen=false;
+function drawVideo(){
+ const v=videos[idx%videos.length];
+ document.querySelector('#shortTitle').textContent=v.title;
+ document.querySelector('#shortMeta').textContent=v.meta;
+ document.querySelector('#shortThumb').src=v.thumb;
+ document.querySelector('#shortThumb').alt=v.alt;
+}
+function openMenu(){
+ menuOpen=!menuOpen;
+ document.querySelector('#menu').style.display=menuOpen?'block':'none';
+ fb('#fb',menuOpen?'더보기 메뉴가 열렸습니다. 이 추천을 줄일 수 있는 항목을 고르세요.':'더보기 메뉴를 닫았습니다.','warn');
+}
+function closeMenu(){menuOpen=false; document.querySelector('#menu').style.display='none';}
+function nextVideo(){closeMenu(); idx++; drawVideo(); fb('#fb','다른 쇼츠가 계속 추천됩니다. 숙제와 맞지 않는 추천에는 메뉴에서 피드백을 주어야 합니다.','warn');}
+function menuAction(a){
+ closeMenu();
+ if(a==='like'){fb('#fb','좋아요를 누르면 비슷한 쇼츠가 더 많이 추천될 수 있습니다.','bad'); return;}
+ if(a==='report'){fb('#fb','이 영상은 단순히 숙제와 맞지 않는 추천입니다. 규칙 위반 신고보다 추천 피드백이 더 알맞습니다.','warn'); return;}
+ if(a==='not'){notDone=true; idx++; drawVideo(); fb('#fb','관심 없음이 적용되었습니다. 그래도 비슷한 채널 영상이 계속 나오면 채널 추천 안 함도 사용할 수 있습니다.','warn'); return;}
+ if(a==='channel'){channelDone=true; idx++; drawVideo(); fb('#fb','채널 추천 안 함이 적용되었습니다. 이제 검색 결과로 돌아가 숙제 검색어를 다시 입력하세요.','warn'); return;}
+}
+function backToSearch(){closeMenu(); document.querySelector('#searchPanel').style.display='block'; fb('#fb','검색 결과로 돌아왔습니다. 검색어를 숙제에 맞게 바꾸세요.','warn');}
+function runSearch(){
+ const q=document.querySelector('#searchInput').value.trim();
+ const ok=/식물/.test(q)&&/(성장|자라|조건)/.test(q);
+ if(notDone&&channelDone&&ok){document.querySelector('#searchResult').innerHTML='<div class="resultLine sel"><img class="previewHero" src="assets/svg/shorts-learning-plant.svg" alt="식물 성장 도식을 보여 주는 학습 영상 검색 결과"><b>식물 성장 조건: 빛, 물, 흙, 온도</b><br><small>과학 숙제에 맞는 학습 영상 검색 결과입니다.</small></div>'; document.querySelector('#currentQuery').textContent='검색어: 식물 성장 조건'; fb('#fb','정답입니다. 추천 쇼츠에 피드백을 주고, 숙제에 맞는 검색어로 돌아왔습니다.'+complete('step4','step5.html'),'good');}
+ else if(!ok){fb('#fb','검색어를 “식물 성장 조건”처럼 숙제에 맞게 고쳐야 합니다.','bad');}
+ else{fb('#fb','검색어는 맞지만, 쇼츠 추천을 줄이는 피드백도 먼저 수행해야 합니다. 더보기 메뉴에서 관심 없음과 채널 추천 안 함을 사용하세요.','warn');}
+}
+drawVideo();
+</script></body></html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+  <title id="title">과학 폴더</title>
+  <desc id="desc">파란 폴더 위에 잎과 작은 실험 표시가 있는 저장 위치 그림</desc>
+  <defs>
+    <linearGradient id="folder" x1="52" y1="60" x2="306" y2="222" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#64a9ff"/>
+      <stop offset="1" stop-color="#2368d8"/>
+    </linearGradient>
+  </defs>
+  <path d="M38 88c0-18 14-32 32-32h73c11 0 17 6 24 15l13 17h109c18 0 32 14 32 32v12H38V88z" fill="#8fc2ff"/>
+  <rect x="38" y="100" width="284" height="128" rx="24" fill="url(#folder)"/>
+  <path d="M61 127h238" stroke="#b8dcff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <rect x="91" y="143" width="92" height="58" rx="15" fill="#ffffff" opacity=".95"/>
+  <path d="M138 190c0-31 7-49 21-66" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M158 147c-25-11-43-3-54 18 23 12 42 6 54-18z" fill="#57bf75"/>
+  <path d="M161 145c25-18 50-13 63 9-24 17-45 14-63-9z" fill="#35a861"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+    <path d="M241 151v54"/>
+    <path d="M219 205h44"/>
+    <path d="M231 151h20"/>
+    <path d="M228 180h26"/>
+  </g>
+  <circle cx="241" cy="202" r="20" fill="#dff8ec" opacity=".95"/>
+  <circle cx="241" cy="202" r="8" fill="#168455"/>
+</svg>
+

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title desc">
+  <title id="title">비슷한 자료 검색</title>
+  <desc id="desc">돋보기와 세 개의 연결 노드가 있어 선택한 자료와 비슷한 자료를 확장 검색하는 아이콘</desc>
+  <rect x="18" y="18" width="164" height="164" rx="42" fill="#eef6ff"/>
+  <circle cx="78" cy="78" r="38" fill="#ffffff" stroke="#2563eb" stroke-width="12"/>
+  <path d="M106 106l39 39" stroke="#2563eb" stroke-width="14" stroke-linecap="round"/>
+  <g stroke="#20a4a8" stroke-width="6" stroke-linecap="round">
+    <path d="M113 63h30"/>
+    <path d="M130 87l28 20"/>
+    <path d="M107 39l25-17"/>
+  </g>
+  <circle cx="150" cy="63" r="14" fill="#20a4a8"/>
+  <circle cx="164" cy="111" r="14" fill="#4fc477"/>
+  <circle cx="137" cy="19" r="14" fill="#ffd166"/>
+  <circle cx="78" cy="78" r="10" fill="#9cc4ff"/>
+</svg>
+

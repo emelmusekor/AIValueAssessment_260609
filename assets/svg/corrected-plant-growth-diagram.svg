@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">수정된 식물 성장 과정 도식</title>
+  <desc id="desc">씨앗에서 싹, 잎, 자란 식물로 이어지는 발표자료용 과학 도식</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#eef7ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#paper)"/>
+  <rect x="38" y="36" width="564" height="250" rx="24" fill="#ffffff" stroke="#d6e3ef" stroke-width="3"/>
+  <path d="M90 231h460" stroke="#b8ddb0" stroke-width="14" stroke-linecap="round"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M161 149h56"/>
+    <path d="M207 137l16 16-16 16"/>
+    <path d="M292 149h56"/>
+    <path d="M338 137l16 16-16 16"/>
+    <path d="M423 149h56"/>
+    <path d="M469 137l16 16-16 16"/>
+  </g>
+  <g transform="translate(86 105)">
+    <ellipse cx="48" cy="126" rx="33" ry="14" fill="#8b5e34"/>
+    <path d="M49 126c9-11 16-12 28-1" fill="none" stroke="#6d4527" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="49" cy="60" r="20" fill="#57a7f2" opacity=".2"/>
+  </g>
+  <g transform="translate(222 93)">
+    <path d="M50 137c0-45 9-72 25-94" fill="none" stroke="#299c5a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M75 67c-30-14-53-5-68 20 29 14 52 7 68-20z" fill="#55c77b"/>
+    <ellipse cx="47" cy="138" rx="37" ry="13" fill="#8b5e34"/>
+  </g>
+  <g transform="translate(354 79)">
+    <path d="M57 151c0-70 13-109 36-142" fill="none" stroke="#238850" stroke-width="12" stroke-linecap="round"/>
+    <path d="M92 40c-44-20-78-8-100 28 42 22 76 12 100-28z" fill="#56c982"/>
+    <path d="M96 36c47-34 87-27 112 10-43 32-82 27-112-10z" fill="#35a861"/>
+    <path d="M90 92c-31-17-56-8-72 17 29 18 55 12 72-17z" fill="#7bd994"/>
+    <ellipse cx="59" cy="152" rx="43" ry="13" fill="#8b5e34"/>
+  </g>
+  <g transform="translate(496 65)">
+    <circle cx="54" cy="35" r="27" fill="#ffd66b"/>
+    <path d="M54 0v-12M54 82v-12M19 35H7M101 35H89M29 10l-9-9M79 60l9 9M79 10l9-9M29 60l-9 9" stroke="#ffd66b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M26 168c0-81 13-132 43-169" fill="none" stroke="#1f7f49" stroke-width="13" stroke-linecap="round"/>
+    <path d="M69 43c-50-24-92-10-119 33 47 25 88 12 119-33z" fill="#55c77b"/>
+    <path d="M75 38c54-38 99-31 127 12-49 36-95 31-127-12z" fill="#299c5a"/>
+    <ellipse cx="27" cy="170" rx="48" ry="14" fill="#8b5e34"/>
+  </g>
+  <g fill="#64748b">
+    <rect x="58" y="309" width="210" height="9" rx="5"/>
+    <rect x="58" y="329" width="154" height="8" rx="4" opacity=".65"/>
+  </g>
+</svg>

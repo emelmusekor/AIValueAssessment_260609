@@ -33,3 +33,7 @@ function browserEnd(){return `</section></div></div>`}
 function fb(sel,msg,type="warn"){const e=document.querySelector(sel);e.className="feedback show "+type;e.innerHTML=msg}
 function complete(id,next){setDone(id);const s=document.querySelector("#status"); if(s){s.textContent="완료";s.className="status ok"} return `<div style="margin-top:10px"><a class="btn primary" href="${next}">제출하고 이동하기</a> <button class="btn warn" onclick="resetOne('${id}')">이 문제 다시 풀기</button></div>`}
 function selectOne(cls,el){document.querySelectorAll(cls).forEach(x=>x.classList.remove("sel"));el.classList.add("sel")}
+// 눌러서 고르는 상자를 키보드로도 고를 수 있게
+const PICK=".card[onclick],.resultLine[onclick]";
+new MutationObserver(()=>document.querySelectorAll(PICK).forEach(e=>{if(!e.hasAttribute("tabindex")){e.tabIndex=0;e.setAttribute("role","button")}})).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(PICK)){e.preventDefault();const id=e.target.getAttribute("onclick");e.target.click();const n=document.querySelector(`[onclick="${id}"]`);if(n&&n!==e.target)n.focus()}});

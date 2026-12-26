@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2단계</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2단계</title><link rel="stylesheet" href="style.css?v=2"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=2"></script></head>
 <body data-current="step2"><div class="wrap"><div id="side"></div><main>
 <section class="module"><script>document.write(header(2,"비슷한 자료 검색하고 저장하기","B. AI 활용 / B1. AI 기반 정보 탐색과 평가","B1-1","AI 도구를 활용하여 필요한 정보나 데이터를 탐색·수집합니다."))</script>
 <div class="modBody"><script>document.write(browserStart())</script>
@@ -18,7 +18,7 @@
           <button class="btn" id="folderDownload" onclick="folder='다운로드'; markFolder()">다운로드</button>
           <button class="btn" id="folderScience" onclick="folder='과학'; markFolder()">과학</button>
         </div>
-        <input id="filename" placeholder="파일 이름" style="width:100%;border:1px solid #cfd7e6;border-radius:12px;padding:10px;margin-top:10px" value="식물이_잘_자라는_조건">
+        <input id="filename" aria-label="파일 이름" placeholder="파일 이름" style="width:100%;border:1px solid #cfd7e6;border-radius:12px;padding:10px;margin-top:10px" value="식물이_잘_자라는_조건">
         <button class="btn primary" style="margin-top:10px" onclick="saveFile()">저장</button>
         <button class="btn" style="margin-top:10px" onclick="cancelSave()">저장 취소</button>
       </div>
@@ -104,7 +104,7 @@ function saveFile(){
   if(folder!=='과학'){fb('#fb','숙제 자료는 과학 폴더 안에 저장해야 합니다.','bad'); return;}
   if(!name){fb('#fb','파일 이름을 입력해야 합니다.','bad'); return;}
   saved.push({title:selected.title,name});
-  document.querySelector('#savedList').innerHTML=saved.map(s=>`<div class="basketItem"><div class="fileGlyph">□</div><div><b>과학 / ${s.name}</b><br><small>${s.title}</small></div></div>`).join('');
+  document.querySelector('#savedList').innerHTML=saved.map(s=>`<div class="basketItem"><div class="fileGlyph">□</div><div><b>과학 / ${s.name.replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]))}</b><br><small>${s.title}</small></div></div>`).join('');
   fb('#fb','정답입니다. AI형 검색엔진으로 비슷한 자료를 탐색하고, 숙제 자료를 과학 폴더에 저장했습니다.'+complete('step2','step3.html'),'good');
 }
 renderCards();

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1단계</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1단계</title><link rel="stylesheet" href="style.css?v=2"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=2"></script></head>
 <body data-current="step1"><div class="wrap"><div id="side"></div><main>
 <section class="module"><script>document.write(header(1,"AI에게 다시 요청하기","B. AI 활용 / B1. AI 기반 정보 탐색과 평가","B1-2","필요한 응답을 얻기 위해 정보 탐색 목적에 맞게 질문이나 요청을 구체화합니다."))</script>
 <div class="modBody"><script>document.write(browserStart())</script>
@@ -32,11 +32,11 @@
 renderNav(); let tries=0;
 const criterionLabel={topic:'숙제 주제 유지',factors:'여러 조건 요청',why:'이유·설명 요청',use:'발표자료용 정리'};
 function score(v){
-  const topic=/식물/.test(v)&&/(자라|성장|조건)/.test(v);
-  const factorWords=[/(빛|햇빛)/.test(v),/물/.test(v),/(흙|토양)/.test(v),/온도/.test(v)].filter(Boolean).length;
+  const topic=/식물/.test(v)&&/(자라|자랄|성장|조건|크는|크려|키우)/.test(v);
+  const factorWords=[/(빛|햇빛|햇볕)/.test(v),/물/.test(v),/(흙|토양)/.test(v),/(온도|기온)/.test(v),/공기/.test(v),/(양분|영양|거름)/.test(v)].filter(Boolean).length;
   const factors=factorWords>=2 || /(여러|나누|조건들)/.test(v);
-  const why=/(왜|이유|설명|영향)/.test(v);
-  const use=/(발표|숙제|자료|정리|표|목록)/.test(v);
+  const why=/(왜|이유|설명|영향|까닭|필요한지)/.test(v);
+  const use=/(발표|숙제|자료|정리|표|목록|보고서|슬라이드|피피티|PPT)/i.test(v);
   return {topic,factors,why,use,total:[topic,factors,why,use].filter(Boolean).length};
 }
 function renderCriteria(s){

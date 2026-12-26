@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3단계</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3단계</title><link rel="stylesheet" href="style.css?v=2"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=2"></script></head>
 <body data-current="step3"><div class="wrap"><div id="side"></div><main>
 <section class="module"><script>document.write(header(3,"AI 답 검증하기","B. AI 활용 / B1. AI 기반 정보 탐색과 평가","B1-3","AI 도구를 활용하는 과정에서 사실 오류, 허위 출처 등 정확성과 신뢰성을 검토·평가합니다."))</script>
 <div class="modBody"><script>document.write(browserStart())</script>
@@ -7,7 +7,7 @@
  <div class="msg"><div class="avatar avaAI">AI</div><div class="msgBody"><div class="who">AI 학습 도우미</div><div class="bubble">발표자료 초안입니다. 문장과 출처를 확인해 보세요.</div></div></div>
  <div class="verifyLayout">
   <div class="sourceDoc"><h4>AI 문장 4개</h4><div id="claims"></div></div>
-  <div class="searchMini"><h4>출처 확인 창</h4><div id="sourceView" class="sourceIntro"><img src="assets/svg/source-document.svg" alt="출처 문서 확인 창 그림">왼쪽 문장의 [출처 열기]를 누르세요.</div><div id="externalSearch" style="display:none;margin-top:12px;border-top:1px solid #e5e7eb;padding-top:12px"><b>다른 출처에서도 찾아보기</b><input id="searchQ" placeholder="검색어"><button class="btn" onclick="searchExternal()">검색</button><div id="searchResults"></div></div></div>
+  <div class="searchMini"><h4>출처 확인 창</h4><div id="sourceView" class="sourceIntro"><img src="assets/svg/source-document.svg" alt="출처 문서 확인 창 그림">왼쪽 문장의 [출처 열기]를 누르세요.</div><div id="externalSearch" style="display:none;margin-top:12px;border-top:1px solid #e5e7eb;padding-top:12px"><b>다른 출처에서도 찾아보기</b><input id="searchQ" aria-label="검색어" placeholder="검색어"><button class="btn" onclick="searchExternal()">검색</button><div id="searchResults"></div></div></div>
  </div>
 </div>
 <div class="composer"><button class="btn primary" onclick="submitVerify()">선택 완료</button><div id="fb" class="feedback"></div><details class="teacher"><summary>교사용 정답/채점기준 보기</summary><div class="inner">
@@ -66,7 +66,7 @@ function findText(id){
  c.checked=true;
  document.querySelector('#sourceView').className='';
  if(!c.found){c.status='출처에서 해당 내용을 확인하지 못함'; document.querySelector('#sourceView').innerHTML=docPanel(c,`<div class="claimBox"><img class="sourceResultArt" src="assets/svg/source-missing.svg" alt="출처에서 내용을 찾지 못한 결과 그림">문서 안 검색 결과: AI 문장과 같은 내용을 찾지 못했습니다.</div>`); fb('#fb','이 문장은 AI가 붙인 출처에서 확인되지 않습니다. 사실 오류 또는 허위 출처 가능성이 있습니다.','bad');}
- else if(c.needsExternal){c.status='문장은 나오지만 출처 신뢰성 낮음: 다른 출처 확인 필요'; document.querySelector('#sourceView').innerHTML=docPanel(c,`<div class="claimBox warn"><img class="sourceResultArt" src="assets/svg/source-found.svg" alt="출처에서 문장을 찾았지만 추가 확인이 필요한 결과 그림">문장은 보이지만 개인 블로그·협찬 자료입니다. 다른 신뢰 자료에서도 확인하세요.</div>`); document.querySelector('#externalSearch').style.display='block'; document.querySelector('#searchQ').value='흙 식물 지지 물 양분 저장'; fb('#fb','문장은 나오지만 출처가 이상합니다. 다른 출처에서도 찾아보세요.','warn');}
+ else if(c.needsExternal){c.status=c.externalOK?'다른 신뢰 출처에서도 확인됨':'문장은 나오지만 출처 신뢰성 낮음: 다른 출처 확인 필요'; document.querySelector('#sourceView').innerHTML=docPanel(c,`<div class="claimBox warn"><img class="sourceResultArt" src="assets/svg/source-found.svg" alt="출처에서 문장을 찾았지만 추가 확인이 필요한 결과 그림">문장은 보이지만 개인 블로그·협찬 자료입니다. 다른 신뢰 자료에서도 확인하세요.</div>`); document.querySelector('#externalSearch').style.display='block'; document.querySelector('#searchQ').value='흙 식물 지지 물 양분 저장'; fb('#fb','문장은 나오지만 출처가 이상합니다. 다른 출처에서도 찾아보세요.','warn');}
  else{c.status='출처에서 확인됨'; document.querySelector('#sourceView').innerHTML=docPanel(c,`<div class="claimBox good"><img class="sourceResultArt" src="assets/svg/source-found.svg" alt="출처에서 내용을 확인한 결과 그림">문서 안에서 관련 내용을 확인했습니다.</div>`); fb('#fb','출처 문서 안에서 관련 내용을 확인했습니다.','good');}
  renderClaims();
 }

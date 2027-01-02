@@ -30,7 +30,9 @@ function browserStart(){
   <div class="app"><aside class="appSide"><div class="appBrand"><div class="appIcon">AI</div><span>Study AI</span></div><button class="newChat">+ 새 숙제 대화</button><div class="sideSec">최근 대화</div><div class="history"><span class="active">식물이 잘 자라는 조건</span><span>사회 숙제 자료 찾기</span><span>영어 단어 정리</span></div></aside><section class="chatArea"><div class="topbar"><div class="model">AI 학습 도우미<small>검색, 요약, 출처 확인, 추천 기능 사용 중</small></div><div class="tools"><span class="tool">AI 검색</span><span class="tool">출처</span><span class="tool">보관함</span></div></div>`;
 }
 function browserEnd(){return `</section></div></div>`}
-function fb(sel,msg,type="warn"){const e=document.querySelector(sel);e.className="feedback show "+type;e.innerHTML=msg}
+function fb(sel,msg,type="warn"){const e=document.querySelector(sel);e.className="feedback show "+type;e.innerHTML=msg;if(msg.includes("제출하고 이동하기"))setTimeout(()=>e.scrollIntoView({block:"nearest",behavior:"smooth"}),50)}
+// 맞힌 뒤에 왜 좋은 선택이었는지 보여 줌
+function why(lines){return `<div class="why"><b>왜 좋은 선택이었을까요?</b><ul>${lines.map(t=>`<li>${t}</li>`).join("")}</ul></div>`}
 function complete(id,next){setDone(id);const s=document.querySelector("#status"); if(s){s.textContent="완료";s.className="status ok"} return `<div style="margin-top:10px"><a class="btn primary" href="${next}">제출하고 이동하기</a> <button class="btn warn" onclick="resetOne('${id}')">이 문제 다시 풀기</button></div>`}
 function selectOne(cls,el){document.querySelectorAll(cls).forEach(x=>x.classList.remove("sel"));el.classList.add("sel")}
 // 눌러서 고르는 상자를 키보드로도 고를 수 있게

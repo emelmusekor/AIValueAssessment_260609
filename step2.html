@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2단계</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=3"></script></head>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2단계</title><link rel="stylesheet" href="style.css?v=4"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=4"></script></head>
 <body data-current="step2"><div class="wrap"><div id="side"></div><main>
 <section class="module"><script>document.write(header(2,"비슷한 자료 검색하고 저장하기","B. AI 활용 / B1. AI 기반 정보 탐색과 평가","B1-1","AI 도구를 활용하여 필요한 정보나 데이터를 탐색·수집합니다."))</script>
 <div class="modBody"><script>document.write(browserStart())</script>
@@ -53,7 +53,7 @@ const data={
     {id:'j',kind:'ad',title:'영양제 비교 협찬글',meta:'협찬 콘텐츠',desc:'제품 중심 설명입니다.'}
   ]
 };
-let results=[...data.start], selected=null, folder='', saved=[];
+let results=[...data.start], selected=null, folder='', saved=[], looked=false;
 function thumbFor(r){
   if(r.kind==='science') return 'assets/svg/plant-growth-card.svg';
   if(r.kind==='fun') return 'assets/svg/shorts-monster-plant.svg';
@@ -76,6 +76,7 @@ function similar(){
   if(!selected){fb('#fb','먼저 자료를 선택하세요.','warn'); return;}
   const additions=(data[selected.kind]||[]).filter(item=>!results.some(r=>r.id===item.id));
   results=results.concat(additions);
+  if(selected.kind==='science') looked=true;
   document.querySelector('#feedHint').textContent=additions.length?`처음 검색 결과는 그대로 두고, “${selected.title}”와 비슷한 자료 ${additions.length}개를 아래에 추가했습니다.`:`이미 이 자료와 비슷한 결과를 추가해 둔 상태입니다.`;
   renderCards();
 }
@@ -103,9 +104,10 @@ function saveFile(){
   if(selected.kind!=='science'){fb('#fb','이 자료는 숙제에 직접 쓸 과학 자료가 아닙니다. AI 검색 결과에서 학습 자료를 찾아 저장하세요.','bad'); return;}
   if(folder!=='과학'){fb('#fb','숙제 자료는 과학 폴더 안에 저장해야 합니다.','bad'); return;}
   if(!name){fb('#fb','파일 이름을 입력해야 합니다.','bad'); return;}
+  if(!looked){fb('#fb','숙제에 맞는 자료예요. 저장하기 전에 [이것과 비슷한 자료 검색해줘]로 과학 자료를 더 찾아 비교해 보세요.','warn'); return;}
   saved.push({title:selected.title,name});
   document.querySelector('#savedList').innerHTML=saved.map(s=>`<div class="basketItem"><div class="fileGlyph">□</div><div><b>과학 / ${s.name.replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]))}</b><br><small>${s.title}</small></div></div>`).join('');
-  fb('#fb','정답입니다. AI형 검색엔진으로 비슷한 자료를 탐색하고, 숙제 자료를 과학 폴더에 저장했습니다.'+complete('step2','step3.html'),'good');
+  fb('#fb','정답입니다. AI형 검색엔진으로 비슷한 자료를 탐색하고, 숙제 자료를 과학 폴더에 저장했습니다.'+why(['광고와 재미 영상은 물건을 팔거나 눈길을 끌려고 만든 것이라 발표 근거로 쓰기 어려워요.','비슷한 자료를 더 찾으면 같은 내용을 여러 자료에서 비교할 수 있어요.','과학 폴더에 알아볼 수 있는 이름으로 저장하면 발표를 만들 때 바로 찾아요.'])+complete('step2','step3.html'),'good');
 }
 renderCards();
 </script></body></html>

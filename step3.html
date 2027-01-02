@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3단계</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=3"></script></head>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3단계</title><link rel="stylesheet" href="style.css?v=4"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=4"></script></head>
 <body data-current="step3"><div class="wrap"><div id="side"></div><main>
 <section class="module"><script>document.write(header(3,"AI 답 검증하기","B. AI 활용 / B1. AI 기반 정보 탐색과 평가","B1-3","AI 도구를 활용하는 과정에서 사실 오류, 허위 출처 등 정확성과 신뢰성을 검토·평가합니다."))</script>
 <div class="modBody"><script>document.write(browserStart())</script>
@@ -105,7 +105,7 @@ function submitVerify(){
  const c2=claimData[1].decision==='use';
  const c3=claimData[2].decision==='use'&&claimData[2].externalOK;
  const c4=claimData[3].decision==='exclude';
- if(c1&&c2&&c3&&c4){fb('#fb','정답입니다. 출처와 다른 자료를 검토한 뒤 발표자료에 사용할 문장과 제외할 문장을 선택했습니다.'+complete('step3','step4.html'),'good');}
+ if(c1&&c2&&c3&&c4){fb('#fb','정답입니다. 출처와 다른 자료를 검토한 뒤 발표자료에 사용할 문장과 제외할 문장을 선택했습니다.'+why(['1·2번은 공개 학습자료 안에서 같은 내용을 찾았어요.','3번은 협찬 블로그라서 과학 학습자료로 한 번 더 확인했어요.','4번은 출처가 붙어 있어도 문서에 그런 말이 없었어요. 출처 이름만 보고 믿으면 틀린 문장이 발표에 들어가요.'])+complete('step3','step4.html'),'good');}
  else{fb('#fb','선택이 맞는지 다시 확인해 보세요. 근거가 확인되는 자료와 확인되지 않는 자료를 구분해야 합니다.','bad');}
 }
 renderClaims();

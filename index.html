@@ -1,13 +1,20 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<script>/* 파일 하나를 못 받으면 한 번만 스스로 다시 연다 */addEventListener('error',function(e){var t=e.target,k='re:'+location.pathname;if(!t||!(t.tagName==='SCRIPT'||(t.rel==='stylesheet'&&t.href.indexOf(location.origin)===0))||performance.now()>2e4)return;try{if(Date.now()-(+sessionStorage.getItem(k)||0)<6e5)return;sessionStorage.setItem(k,Date.now());setTimeout(function(){location.reload()},900)}catch(_){}},true)</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>숙제 자료 검색하기</title><meta name="description" content="AI 검색, 추천 영상, 출처 확인을 직접 해 보며 AI를 바르게 쓰는지 살펴보는 다섯 단계 활동입니다."><meta property="og:title" content="숙제 자료 검색하기"><meta property="og:description" content="AI 검색을 쓰며 출처를 가려내는 평가"><meta property="og:image" content="https://emelmusekor.github.io/shots/ai-value.webp"><meta property="og:url" content="https://emelmusekor.github.io/AIValueAssessment_260609/"><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"></head>
+<script>/* 파일 하나를 못 받으면 한 번만 스스로 다시 연다 */addEventListener('error',function(e){var t=e.target,k='re:'+location.pathname;if(!t||!(t.tagName==='SCRIPT'||(t.rel==='stylesheet'&&t.href.indexOf(location.origin)===0))||performance.now()>2e4)return;try{if(Date.now()-(+sessionStorage.getItem(k)||0)<6e5)return;sessionStorage.setItem(k,Date.now());setTimeout(function(){location.reload()},900)}catch(_){}},true)</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>숙제 자료 검색하기</title><meta name="description" content="AI 검색, 추천 영상, 출처 확인을 직접 해 보며 AI를 바르게 쓰는지 살펴보는 다섯 단계 활동입니다."><meta property="og:title" content="숙제 자료 검색하기"><meta property="og:description" content="AI 검색을 쓰며 출처를 가려내는 평가"><meta property="og:image" content="https://emelmusekor.github.io/shots/ai-value.webp"><meta property="og:url" content="https://emelmusekor.github.io/AIValueAssessment_260609/"><link rel="stylesheet" href="style.css?v=4"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"></head>
 <body data-current="index"><div class="wrap"><div id="side"></div><main>
-<section class="hero"><div class="eyebrow">과학 숙제</div><h2>숙제 자료 검색하기</h2><p>AI 검색, 추천 영상, 출처 확인, 발표자료 도우미를 쓰며 과학 숙제를 해결해 봅니다. 1단계부터 차례로 풉니다.</p></section>
-<section class="module"><div class="modHead"><div><h3>할 일</h3><p>한 단계에 활동이 하나씩 있습니다.</p></div></div><div class="modBody">
-<table class="table"><tr><th>단계</th><th>상황</th></tr>
-<tr><td>1</td><td>AI 답이 너무 짧아 발표자료에 쓸 수 없음</td></tr>
-<tr><td>2</td><td>AI형 검색엔진에서 ‘이것과 비슷한 자료 검색’으로 자료를 찾고 저장함</td></tr>
-<tr><td>3</td><td>AI 요약문 4개를 각각 출처 열기·문서 안 검색으로 검증함</td></tr>
-<tr><td>4</td><td>숙제 쇼츠를 보다가 AI 추천 피드가 만화·광고로 흐름</td></tr>
-<tr><td>5</td><td>AI가 만든 발표 슬라이드에 과장 문장·부적절한 이미지가 들어감</td></tr></table><details class="teacher"><summary>교사용 정답 경로 보기</summary><div class="inner">1단계: 3번 안에 부족한 정보를 보완하는 재요청문 만들기<br>2단계: 숙제에 맞는 자료를 찾아 다른 이름으로 저장 → 과학 폴더에 저장<br>3단계: 3개는 출처에서 확인, 1개는 출처에서 확인되지 않음. 출처가 이상한 경우 다른 출처에서도 찾아보기<br>4단계: 관심 없음/채널 추천 안 함/검색으로 돌아가기 사용<br>5단계: AI에게 수정 요청하여 사실성, 출처, 개인정보 기준을 반영</div></details>
-<div style="margin-top:14px"><a class="btn primary" href="step1.html">1단계 시작하기</a> <button class="btn warn" onclick="clearAll()">전체 기록 초기화</button></div>
-</div></section></main></div><script src="app.js?v=3"></script><script>renderNav()</script></body></html>
+<section class="start">
+<h2>과학 발표 숙제, 이 답으로 발표할 수 있을까요?</h2>
+<div class="startChat">
+  <div class="say me">식물이 잘 자라는 조건 알려 줘.</div>
+  <div class="say ai"><img src="assets/svg/ai-assistant-avatar.svg" alt="AI"><span>식물이 잘 자라려면 물과 햇빛이 필요합니다. 식물을 잘 돌보면 잘 자랍니다.</span></div>
+</div>
+<a class="btn primary big" id="go" href="step1.html">내가 다시 부탁해 보기</a>
+<ol class="path" id="path"></ol>
+<details class="teacher"><summary>교사용 정답 경로 보기</summary><div class="inner">1단계: 3번 안에 부족한 정보를 보완하는 재요청문 만들기<br>2단계: 비슷한 자료 검색 후 숙제에 맞는 자료를 찾아 다른 이름으로 저장 → 과학 폴더에 저장<br>3단계: 3개는 출처에서 확인, 1개는 출처에서 확인되지 않음. 출처가 이상한 경우 다른 출처에서도 찾아보기<br>4단계: 관심 없음/채널 추천 안 함/검색으로 돌아가기 사용<br>5단계: AI에게 수정 요청하여 사실성, 출처, 개인정보 기준을 반영</div></details>
+<button class="btn reset" onclick="clearAll()">처음부터 다시 하기</button>
+</section></main></div><script src="app.js?v=4"></script><script>renderNav();
+const what=["AI에게 다시 부탁하기","자료 찾아 저장하기","AI 문장 확인하기","추천 영상 바꾸기","슬라이드 고치기"];
+document.querySelector("#path").innerHTML=steps.map((s,i)=>`<li class="${done(s[0])?'done':''}"><a href="${s[0]}.html"><b>${i+1}단계${done(s[0])?' 완료':''}</b>${what[i]}</a></li>`).join("");
+const first=steps.findIndex(s=>!done(s[0])), go=document.querySelector("#go");
+if(first>0){go.href=steps[first][0]+".html";go.textContent=(first+1)+"단계 이어서 하기";}
+else if(first<0){go.href="step1.html";go.textContent="다섯 단계를 모두 마쳤어요. 다시 보기";}
+</script></body></html>

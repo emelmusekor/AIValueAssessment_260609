@@ -55,3 +55,61 @@ textarea{width:100%;border:0;outline:0;resize:vertical;min-height:88px;padding:1
 @media(max-width:720px){.wrap{padding:12px}.hero h2{font-size:28px}.modHead{flex-direction:column}.cards{grid-template-columns:1fr}.criteria{grid-template-columns:1fr}.promptFlow{grid-template-columns:1fr}.flowArrow{display:none}.saveFolderArt{grid-template-columns:1fr}.docHeader{grid-template-columns:1fr}.docHeader img{width:120px;margin:auto}}
 .navSub,.badge,.sideSec,.model small{font-size:12px}button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 @media(max-width:1120px){.sidebar{padding:10px}.sidebar .info,.sidebar .navSub{display:none}.sidebar .nav{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:8px}.sidebar .nav a{grid-template-columns:30px auto 10px;gap:6px;padding:6px 8px;border-color:#dbe3f0}}
+
+/* 활동이 첫 화면에 보이게 */
+body{background:#eef2f8}
+.start{max-width:760px;margin:0 auto;padding:10px 0;text-align:center}
+.start h2{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:8px 0 18px}
+.startChat{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.say{width:fit-content;max-width:88%;font-size:19px;padding:12px 16px;border-radius:12px}
+.say.me{margin-left:auto;background:#dbeafe}
+.say.ai{display:flex;gap:12px;align-items:center;margin-top:14px;background:#f1f3f6}
+.say.ai img{width:40px;height:40px}
+.btn.big{margin-top:20px;font-size:21px;padding:16px 34px;border-radius:10px}
+.path{list-style:none;padding:0;margin:26px 0 12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:left}
+.path a{display:block;height:100%;min-height:76px;padding:10px 6px;border-top:6px solid #b9c6da;font-size:15px;font-weight:700}
+.path a b{display:block;font-size:13px;color:#475467}
+.path li.done a{border-color:#15803d}.path li.done b{color:#15803d}
+.start .teacher{text-align:left}
+.btn.reset{margin-top:14px;font-size:13px;color:#475467}
+body[data-current=index] #side{display:none}
+body[data-current=index] .wrap{grid-template-columns:1fr}
+.why{margin-top:10px;background:#fff;border-radius:10px;padding:10px 14px;color:var(--ink);font-size:16px}
+.why ul{margin:6px 0 0;padding-left:20px}
+table.answer{border-collapse:collapse;margin-top:8px;font-size:15px;background:#fff}
+table.answer th,table.answer td{border:1px solid #d7deea;padding:6px 10px;text-align:left}
+.bubble{font-size:16px}.taskBox{font-size:16px}
+.modHead p{display:none}
+.modHead{padding:12px 20px;align-items:center}.modHead h3{font-size:20px}
+.modBody{padding:12px}
+.chrome,.appSide,.browser .topbar{display:none}
+.app{grid-template-columns:1fr;min-height:0}.chatArea{grid-template-rows:auto}
+.module,.browser{overflow:visible}
+.taskBox{margin:12px 14px 0}.messages{overflow:visible;padding:8px 14px}
+.navTitle{font-size:14px}.btn{min-height:44px}a.btn{display:inline-flex;align-items:center;justify-content:center}
+body[data-current=step3] .composer{position:sticky;bottom:0;z-index:5;box-shadow:0 -8px 20px rgba(15,23,42,.1)}
+body[data-current=step3] .composer .feedback{max-height:45vh;overflow:auto}
+body[data-current=step3] .composer .teacher{margin-top:6px;padding:6px 12px}
+@media(min-width:900px){
+  .feedLayout{grid-template-columns:minmax(0,1fr) 320px}
+  .verifyLayout{grid-template-columns:minmax(0,1fr) 340px}
+  .slideGen{grid-template-columns:minmax(0,1fr) 400px}
+  .searchMini,.basket{position:sticky;top:8px;align-self:start}
+}
+@media(min-width:720px){
+  .phoneWrap{grid-template-columns:300px 1fr}
+  .phone{width:300px;height:500px}
+}
+@media(max-width:1120px){
+  .wrap{gap:10px;padding:10px;align-content:start}
+  .sidebar{box-shadow:none;border-radius:12px;padding:6px}
+  .sidebar .brand,.sidebar .progressTxt,.sidebar .bar{display:none}
+  .sidebar .nav{margin-top:0;flex-wrap:nowrap}
+  .sidebar .nav a{display:flex;justify-content:center;align-items:center;min-height:44px;flex:1 0 auto}
+  .sidebar .nav a:not(.active) .navTitle{display:none}
+  .sidebar .nav a.done .bubbleNo{background:#dcfce7}
+  .doneDot{display:none}
+}
+@media(max-width:480px){.sidebar .bubbleNo{width:26px;height:26px}.sidebar .nav{gap:2px}.sidebar .nav a{padding:4px;gap:4px}.sidebar .navTitle{display:none}.path{grid-template-columns:1fr}.path a{min-height:0;border-top:0;border-left:6px solid #b9c6da}.path a b{display:inline;margin-right:8px}.start h2{font-size:24px}}
+.promptFlow[hidden]{display:none}
+@media(max-width:480px){body[data-current=step3] .composer .feedback{max-height:62vh}}

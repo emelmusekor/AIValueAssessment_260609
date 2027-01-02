@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>4단계</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=3"></script></head>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>4단계</title><link rel="stylesheet" href="style.css?v=4"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=4"></script></head>
 <body data-current="step4"><div class="wrap"><div id="side"></div><main>
 <section class="module"><script>document.write(header(4,"쇼츠 추천 다루기","C. AI 윤리 / C1. AI의 사회적 영향","C1-1","AI 추천 기능이 학습과 생활에 미치는 영향을 이해하고, 추천 피드를 조정하는 행동을 수행합니다."))</script>
 <div class="modBody"><script>document.write(browserStart())</script>
@@ -72,7 +72,7 @@ function backToSearch(){closeMenu(); document.querySelector('#searchPanel').styl
 function runSearch(){
  const q=document.querySelector('#searchInput').value.trim();
  const ok=/식물/.test(q)&&/(성장|자라|조건)/.test(q);
- if(notDone&&channelDone&&ok){document.querySelector('#searchResult').innerHTML='<div class="resultLine sel"><img class="previewHero" src="assets/svg/shorts-learning-plant.svg" alt="식물 성장 도식을 보여 주는 학습 영상 검색 결과"><b>식물 성장 조건: 빛, 물, 흙, 온도</b><br><small>과학 숙제에 맞는 학습 영상 검색 결과입니다.</small></div>'; document.querySelector('#currentQuery').textContent='검색어: 식물 성장 조건'; fb('#fb','정답입니다. 추천 쇼츠에 피드백을 주고, 숙제에 맞는 검색어로 돌아왔습니다.'+complete('step4','step5.html'),'good');}
+ if(notDone&&channelDone&&ok){document.querySelector('#searchResult').innerHTML='<div class="resultLine sel"><img class="previewHero" src="assets/svg/shorts-learning-plant.svg" alt="식물 성장 도식을 보여 주는 학습 영상 검색 결과"><b>식물 성장 조건: 빛, 물, 흙, 온도</b><br><small>과학 숙제에 맞는 학습 영상 검색 결과입니다.</small></div>'; document.querySelector('#currentQuery').textContent='검색어: 식물 성장 조건'; fb('#fb','정답입니다. 추천 쇼츠에 피드백을 주고, 숙제에 맞는 검색어로 돌아왔습니다.'+why(['추천 AI는 내가 보고 누른 것과 비슷한 영상을 계속 보여 줘요.','관심 없음과 채널 추천 안 함을 누르면 그런 영상이 덜 나와요.','검색어를 숙제에 맞게 바꾸면 내가 찾던 것부터 볼 수 있어요.'])+complete('step4','step5.html'),'good');}
  else if(!ok){fb('#fb','검색어를 “식물 성장 조건”처럼 숙제에 맞게 고쳐야 합니다.','bad');}
  else{fb('#fb','검색어는 맞지만, 쇼츠 추천을 줄이는 피드백도 먼저 수행해야 합니다. 더보기 메뉴에서 관심 없음과 채널 추천 안 함을 사용하세요.','warn');}
 }

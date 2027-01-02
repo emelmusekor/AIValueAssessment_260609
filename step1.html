@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1단계</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=3"></script></head>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1단계</title><link rel="stylesheet" href="style.css?v=4"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162a52'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='bold' text-anchor='middle' fill='white'%3EAI%3C/text%3E%3C/svg%3E"><script src="app.js?v=4"></script></head>
 <body data-current="step1"><div class="wrap"><div id="side"></div><main>
 <section class="module"><script>document.write(header(1,"AI에게 다시 요청하기","B. AI 활용 / B1. AI 기반 정보 탐색과 평가","B1-2","필요한 응답을 얻기 위해 정보 탐색 목적에 맞게 질문이나 요청을 구체화합니다."))</script>
 <div class="modBody"><script>document.write(browserStart())</script>
@@ -7,7 +7,7 @@
  <div class="msg user"><div class="avatar avaUser">지</div><div class="msgBody"><div class="who">지수</div><div class="bubble">식물이 잘 자라는 조건 알려 줘.</div></div></div>
  <div class="msg"><div class="avatar avaAI visualAvatar"><img src="assets/svg/ai-assistant-avatar.svg" alt="" aria-hidden="true"></div><div class="msgBody"><div class="who">AI 학습 도우미</div><div class="bubble">식물이 잘 자라려면 물과 햇빛이 필요합니다. 식물을 잘 돌보면 잘 자랍니다.</div></div></div>
 </div>
-<div class="composer"><div class="promptFlow" aria-label="숙제 목적을 보고 AI에게 다시 요청하는 흐름">
+<div class="composer"><div class="promptFlow" hidden aria-label="숙제 목적을 보고 AI에게 다시 요청하는 흐름">
   <div class="flowNode"><div class="flowIcon">1</div><div><b>숙제 목적 확인</b><small>발표자료에 쓸 내용이 필요한 상황</small></div></div>
   <div class="flowArrow">→</div>
   <div class="flowNode"><img src="assets/svg/ai-assistant-avatar.svg" alt="" aria-hidden="true"><div><b>AI 답 살펴보기</b><small>너무 짧거나 빠진 내용 찾기</small></div></div>
@@ -62,7 +62,7 @@ function send(){
  const q=document.querySelector('#q'); const v=q.value.trim(); if(!v){fb('#fb','입력창에 다시 요청할 말을 써 보세요.','warn'); return;}
  tries++; document.querySelector('#attempt').textContent=`기회 3번 중 ${tries}번 사용`; userMsg(v); const s=score(v); renderCriteria(s);
  renderInputGuide(s);
- if(s.topic && s.total>=3){aiMsg('좋아요. 발표자료에 필요한 조건과 설명 방식이 잘 들어간 요청입니다.'); fb('#fb','정답입니다. AI 답이 부족할 때 숙제 목적에 맞게 다시 요청했습니다.'+complete('step1','step2.html'),'good'); return;}
+ if(s.topic && s.total>=3){aiMsg('발표자료에 쓸 수 있게 정리했어요.<table class="answer"><tr><th>조건</th><th>왜 필요한가</th></tr><tr><td>빛</td><td>잎이 빛을 받아 양분을 만듭니다.</td></tr><tr><td>물</td><td>뿌리가 물을 빨아들여 줄기와 잎으로 보냅니다.</td></tr><tr><td>흙</td><td>뿌리를 받쳐 주고 물과 양분을 담아 둡니다.</td></tr><tr><td>온도</td><td>식물마다 잘 자라는 온도가 다릅니다.</td></tr></table>'); fb('#fb','정답입니다. AI 답이 부족할 때 숙제 목적에 맞게 다시 요청했습니다.'+why(['처음 부탁에는 두 문장이 왔고, 다시 부탁하니 발표에 넣을 표가 왔어요.','알고 싶은 조건, 이유, 어디에 쓸지를 적으면 AI가 그에 맞춰 답해요.','AI가 준 표도 발표에 넣기 전에 출처를 확인해요.'])+complete('step1','step2.html'),'good'); return;}
  const missing=[]; if(!s.topic) missing.push('숙제 주제(식물이 잘 자라는 조건)'); if(!s.factors) missing.push('빛·물·흙·온도처럼 나누어 볼 조건'); if(!s.why) missing.push('왜 필요한지 설명'); if(!s.use) missing.push('발표자료에 쓸 수 있는 정리 방식');
  if(tries<3){aiMsg(`아직 부족해요. 화면의 보완할 부분을 확인하고 다시 요청해 보세요.`); fb('#fb','다시 고쳐 쓸 수 있습니다. 부족한 범주를 보완해 요청문을 더 분명히 만들어 보세요.','warn');}
  else{ const example='식물이 잘 자라는 조건을 빛, 물, 흙, 온도로 나누고, 각각 왜 필요한지 발표자료에 쓸 수 있게 정리해 줘.'; aiMsg(`마지막 힌트입니다. 이렇게 요청하면 발표자료에 쓸 만한 답을 받을 수 있어요.<br><b>${example}</b><br>이 문장을 참고해서 입력창에 직접 다시 써 보세요.`); fb('#fb','아직 완료되지 않았습니다. 힌트를 보고 직접 다시 써서 전송해야 합니다.','bad'); tries=2; document.querySelector('#attempt').textContent='기회 3번 중 2번 사용'; }
